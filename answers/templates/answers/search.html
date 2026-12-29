@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSBTE Answer Search — Find Model Answers Instantly</title>
+    <meta name="description" content="Search MSBTE model answer papers by keyword. Find answers across subjects, semesters, and years in one search.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============ RESET & VARIABLES ============ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #1e3a8a;
+            --accent: #6366f1;
+            --accent-light: #eef2ff;
+            --bg: #fafafa;
+            --card: #ffffff;
+            --text: #1f2937;
+            --text-soft: #6b7280;
+            --border: #e5e7eb;
+            --border-soft: #f3f4f6;
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        /* ============ HEADER ============ */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .header-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        /* ============ MAIN ============ */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: var(--text-soft);
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-stats {
+            font-size: 0.85rem;
+            color: var(--text-soft);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-stats strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* ============ SEARCH ============ */
+        .search-form {
+            display: flex;
+            gap: 0.5rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 16px 20px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 1rem;
+            background: var(--card);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .search-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .search-btn {
+            padding: 16px 32px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .search-btn:hover {
+            background: #1e40af;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .search-btn:active { transform: translateY(0); }
+
+        /* ============ FILTERS ============ */
+        .filters {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            align-items: center;
+        }
+
+        .filters-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-right: 0.5rem;
+        }
+
+        .filter-select {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: var(--card);
+            color: var(--text);
+            cursor: pointer;
+            transition: border-color 0.2s;
+            outline: none;
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .filter-select:hover { border-color: #9ca3af; }
+
+        .filter-select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .apply-btn {
+            padding: 10px 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .apply-btn:hover { background: #4f46e5; }
+
+        /* ============ RESULTS ============ */
+        .results-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .results-count {
+            font-size: 0.95rem;
+            color: var(--text-soft);
+        }
+
+        .results-count strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .results-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .result-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .result-card:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .result-question {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+            display: block;
+        }
+
+        .result-card:hover .result-question { color: var(--accent); }
+
+        .result-answer {
+            font-size: 0.95rem;
+            color: var(--text-soft);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .result-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .tag-subject {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .tag-meta {
+            background: var(--border-soft);
+            color: var(--text-soft);
+        }
+
+        /* ============ EMPTY STATE ============ */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: var(--text-soft);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state .suggestion {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 8px 16px;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* ============ FOOTER ============ */
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-soft);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* ============ MOBILE ============ */
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 1.6rem; }
+            .hero p { font-size: 0.9rem; }
+
+            .search-form { flex-direction: column; }
+
+            .search-input {
+                padding: 14px 16px;
+                font-size: 0.95rem;
+            }
+
+            .search-btn {
+                padding: 14px;
+                width: 100%;
+            }
+
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filters-label {
+                margin-right: 0;
+                margin-bottom: 0.25rem;
+            }
+
+            .filter-select { min-width: auto; }
+
+            .result-card { padding: 1.25rem; }
+            .result-question { font-size: 1.05rem; }
+            .container { padding: 1.5rem 1rem; }
+            .header-inner { padding: 0 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <a href="{% url 'answers:search' %}" class="logo">
+                <span class="logo-icon">M</span>
+                <span>MSBTE Answer Search</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="hero">
+            <h1>Find MSBTE model answers, instantly.</h1>
+            <p>Search across question papers — one box, all answers. Built for diploma students.</p>
+            <p class="hero-stats">
+                <strong>{{ total_questions }}</strong> questions &middot;
+                <strong>{{ total_subjects }}</strong> subjects &middot;
+                <strong>{{ total_years }}</strong> years
+            </p>
+        </div>
+
+        <form method="get" class="search-form">
+            <input
+                type="text"
+                name="q"
+                value="{{ query }}"
+                class="search-input"
+                placeholder="Search a topic, question, or keyword — e.g., JDBC, OSI model, inheritance"
+                autofocus
+            >
+            <button type="submit" class="search-btn">Search</button>
+        </form>
+
+        <form method="get" class="filters">
+            <input type="hidden" name="q" value="{{ query }}">
+            <span class="filters-label">Filter</span>
+            <select name="subject" class="filter-select">
+                <option value="">All subjects</option>
+                {% for s in subjects %}
+                    <option value="{{ s }}" {% if s == subject_filter %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+            <select name="semester" class="filter-select">
+                <option value="">All semesters</option>
+                {% for s in semesters %}
+                    <option value="{{ s }}" {% if s == semester_filter %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+            <select name="year" class="filter-select">
+                <option value="">All years</option>
+                {% for y in years %}
+                    <option value="{{ y }}" {% if y == year_filter %}selected{% endif %}>{{ y }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="apply-btn">Apply</button>
+        </form>
+
+        {% if query or subject_filter or semester_filter or year_filter %}
+            <div class="results-header">
+                <p class="results-count">
+                    <strong>{{ total }}</strong> result{{ total|pluralize }}
+                    {% if query %} for "<strong>{{ query }}</strong>"{% endif %}
+                </p>
+            </div>
+
+            {% if results %}
+                <div class="results-list">
+                    {% for q in results %}
+                        <a href="{% url 'answers:detail' q.pk %}" class="result-card">
+                            <span class="result-question">{{ q.question }}</span>
+                            <p class="result-answer">{{ q.answer|truncatewords:25 }}</p>
+                            <div class="result-tags">
+                                <span class="tag tag-subject">{{ q.subject }}</span>
+                                <span class="tag tag-meta">{{ q.subject_code }}</span>
+                                <span class="tag tag-meta">{{ q.semester }}</span>
+                                <span class="tag tag-meta">{{ q.year }}</span>
+                                <span class="tag tag-meta">{{ q.scheme }}</span>
+                            </div>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">🔍</div>
+                    <h3>No results found</h3>
+                    <p>We couldn't find any question matching your search.</p>
+                    <p>Try a different keyword or remove a filter.</p>
+                    <span class="suggestion">Example: "JDBC", "OSI model", "inheritance"</span>
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">📚</div>
+                <h3>Start searching</h3>
+                <p>Type a keyword to find model answers.</p>
+                <p>Or browse by filter — subject, semester, year.</p>
+                <span class="suggestion">Example: "JDBC", "OSI model", "inheritance"</span>
+            </div>
+        {% endif %}
+
+    </main>
+
+    <footer class="footer">
+        <p>MSBTE Answer Search — a student project. Source: MSBTE official model answer papers.</p>
+        <p style="margin-top: 0.5rem;">Built by Varun Manoj Patil</p>
+    </footer>
+
+</body>
+</html>
